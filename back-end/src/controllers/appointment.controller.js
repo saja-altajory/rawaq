@@ -47,7 +47,7 @@ const findBookableService = (serviceId, transaction) =>
     where: { serviceId, isActive: true },
     include: [{ model: User, as: "provider", where: { isActive: true }, attributes: ["userId"] }],
     transaction,
-  });
+});
 
 // حساب الأوقات المتاحة 
 const computeAvailableSlots = async (service, date, transaction) => {
