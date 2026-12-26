@@ -96,7 +96,7 @@ export default function ClientBooking() {
 
   const header = (
     <header className="bg-surface border-b border-border sticky top-0 z-30">
-      <div className="max-w-2xl mx-auto px-lg h-[60px] flex items-center justify-between">
+      <div className="mx-auto px-12 h-[60px] flex items-center justify-between">
         <Link to="/client" aria-label="العودة للرئيسية" className="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change">
           <ArrowRight className="w-5 h-5" />
           <span className="font-body text-body-md">رجوع</span>
@@ -111,7 +111,7 @@ export default function ClientBooking() {
     return (
       <div className="bg-background text-on-background font-body antialiased min-h-screen">
         {header}
-        <main className="w-full max-w-2xl mx-auto px-lg pt-xl">
+        <main className="w-full mx-auto px-lg pt-xl">
           {pageLoading ? <Loading /> : <ErrorBox message={pageError} onRetry={loadPage} />}
         </main>
       </div>
@@ -122,10 +122,10 @@ export default function ClientBooking() {
 
   return (
     <div className="bg-background text-on-background font-body antialiased">
-      <div className="min-h-[884px] flex flex-col pb-[96px]">
+      <div className="h-full flex flex-col pb-[96px]">
         {header}
 
-        <main className="w-full max-w-2xl mx-auto px-lg pt-xl flex flex-col gap-xl">
+        <main className="w-full h-full mx-auto px-16 pt-xl flex flex-col gap-xl justify-center items-center">
           {bookError && (
             <div role="alert" className="p-lg rounded-card bg-status-cancelled-bg border border-status-cancelled/20 flex items-start gap-md">
               <AlertCircle className="w-5 h-5 text-status-cancelled shrink-0 mt-xs" aria-hidden="true" />
@@ -134,7 +134,7 @@ export default function ClientBooking() {
           )}
 
           {booked ? (
-            <section className="bg-surface border border-border rounded-card-lg p-2xl text-center flex flex-col items-center gap-lg">
+            <section className="bg-surface border border-border rounded-card-lg p-2xl text-center flex flex-col items-center justify-center gap-lg min-h-[486px] w-[436px]">
               <div className="w-14 h-14 rounded-full bg-primary-soft flex items-center justify-center"><CheckCircle2 className="w-7 h-7 text-primary" aria-hidden="true" /></div>
               <div className="flex flex-col gap-xs">
                 <h2 className="font-title text-page-title text-on-surface">تم إرسال حجزك</h2>
@@ -199,7 +199,7 @@ export default function ClientBooking() {
 
                   {/*  الوقت */}
                   <section className={CARD}>
-                    <div className="flex items-center gap-sm"><span className={STEP_NUM}>3</span><h2 className="font-title text-section-title text-on-surface">اختر الوقت المتاح</h2></div>
+                    <div className="flex items-center gap-sm "><span className={STEP_NUM}>3</span><h2 className="font-title text-section-title text-on-surface">اختر الوقت المتاح</h2></div>
                     {slotsLoading ? (
                       <Loading text="جاري تحميل الأوقات..." />
                     ) : slotsError ? (
@@ -234,7 +234,7 @@ export default function ClientBooking() {
 
         {!booked && !noWorkDays && (
           <footer className="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border">
-            <div className="max-w-2xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+            <div className=" mx-auto px-12 py-md flex items-center justify-between gap-md">
               <div className="flex flex-col">
                 <span className="font-body text-body-md text-on-surface tabular-nums">
                   {date && time ? `${formatDateLong(date)} • ${formatTime(time)}` : 'اختر التاريخ والوقت'}

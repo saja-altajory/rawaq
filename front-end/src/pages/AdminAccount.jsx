@@ -85,7 +85,6 @@ export default function AdminAccount() {
     }
   };
 
-
   return (
     <AdminLayout active="account">
       <main className="flex-1 p-lg sm:p-xl lg:p-2xl w-full mx-auto flex flex-col gap-xl">

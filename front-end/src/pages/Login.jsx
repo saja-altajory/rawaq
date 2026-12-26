@@ -39,7 +39,7 @@ export default function Login() {
 
   return (
     <div className="bg-background text-on-background font-body antialiased">
-      <main className="min-h-[884px] flex flex-col items-center justify-center px-lg py-2xl">
+      <main className="min-h-[884px] flex flex-col items-center justify-center px-lg">
         <section className="w-full max-w-[400px] bg-surface border border-border rounded-card-lg p-xl sm:p-2xl">
           <header className="flex flex-col items-center text-center mb-2xl">
             <Logo className="w-14 h-14 mb-lg" />

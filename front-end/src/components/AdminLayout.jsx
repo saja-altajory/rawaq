@@ -93,7 +93,7 @@ export default function AdminLayout({ active, children }) {
               >
                 <span className="flex items-center gap-md">
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary' : ''}`} aria-hidden="true" />
-                  <span className="font-body text-body-md">{label}</span>
+                  <span className="font-body text-lg">{label}</span>
                 </span>
                 {badge && pending > 0 && (
                   <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-full bg-status-pending-bg text-on-surface">

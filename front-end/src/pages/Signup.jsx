@@ -64,8 +64,8 @@ export default function Signup() {
   }
 
   return (
-    <div className="bg-background text-on-background font-body antialiased">
-      <main className="min-h-[884px] flex flex-col items-center justify-center px-lg py-2xl">
+    <div className="bg-background text-on-background font-body antialiased ">
+      <main className="h-auto flex flex-col items-center justify-center px-lg py-10">
         <section className="w-full max-w-[420px] bg-surface border border-border rounded-card-lg p-xl sm:p-2xl">
           <header className="flex flex-col items-center text-center mb-xl">
             <div className="w-11 h-11 rounded-card bg-primary-soft flex items-center justify-center mb-md" aria-hidden="true">

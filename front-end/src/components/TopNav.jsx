@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import useNotifications from '../hooks/useNotifications'
 
 const CIRCLE =
-  'relative w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+  'relative w-12 h-12 rounded-full border flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
 
 const TONE_DOT = {
   pending: 'bg-status-pending',
@@ -23,6 +23,20 @@ export default function TopNav({ active, start }) {
   const [open, setOpen] = useState(false)
   const [newIds, setNewIds] = useState(new Set()) 
   const panelRef = useRef(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onClick = (e) => menuRef.current && !menuRef.current.contains(e.target) && setMenuOpen(false)
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    document.addEventListener('mousedown', onClick)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onClick)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
 
   const toggle = () => {
     if (!open) {
@@ -52,24 +66,61 @@ export default function TopNav({ active, start }) {
   const accountActive = active === 'account'
 
   return (
-    <header className="sticky top-0 z-30 h-16 shrink-0 bg-surface/95 backdrop-blur border-b border-border flex items-center justify-between gap-md px-lg">
-      <div className="flex items-center gap-sm min-w-0">{start}</div>
+    <header className="sticky top-0 z-30 h-16 shrink-0 bg-surface/95 backdrop-blur border-b border-border flex items-center justify-between gap-md px-14">
+      <div className="flex items-center gap-sm min-w-0 ">{start}</div>
 
-      <div className="flex items-center gap-sm">
-        {/* حسابي */}
-        <Link
-          to={accountHref}
-          aria-label="حسابي"
-          title="حسابي"
-          aria-current={accountActive ? 'page' : undefined}
-          className={`${CIRCLE} ${
-            accountActive
-              ? 'bg-primary-soft border-primary text-primary'
-              : 'bg-surface-subtle border-border text-on-surface-secondary hover:text-on-surface hover:border-primary'
-          }`}
-        >
-          <User className="w-5 h-5" aria-hidden="true" />
-        </Link>
+      <div className="flex items-center gap-3">
+        <div className="px-lg py-md border-b border-border">
+          <p className="font-body text-body-lg text-on-surface truncate">{user?.businessName || user?.fullName}</p>
+          <p className="font-caption text-caption text-on-surface-secondary">{isProvider ? 'مزوّد خدمة' : 'عميل'}</p>
+        </div>
+        <div className="relative" ref={menuRef}>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="قائمة الحساب"
+            title="حسابي"
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            className={`${CIRCLE} ${
+              menuOpen || accountActive
+                ? 'bg-primary-soft border-primary text-primary'
+                : 'bg-surface-subtle border-border text-on-surface-secondary hover:text-on-surface hover:border-primary'
+            }`}
+          >
+            <User className="w-5 h-5" aria-hidden="true" />
+          </button>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              className="absolute left-0 top-[calc(100%+8px)] w-[220px] bg-surface border border-border rounded-card shadow-xl overflow-hidden z-50"
+            >
+
+
+              <Link
+                to={accountHref}
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                aria-current={accountActive ? 'page' : undefined}
+                className="flex items-center gap-md px-lg py-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change"
+              >
+                <User className="w-4 h-4 text-on-surface-secondary" aria-hidden="true" />
+                <span className="font-body text-body-md">حسابي</span>
+              </Link>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={handleLogout}
+                className="w-full flex items-center gap-md px-lg py-md text-primary hover:bg-surface-subtle border-t border-border transition-colors duration-state-change"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span className="font-body text-body-md">تسجيل الخروج</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         {/* الإشعارات */}
         <div className="relative" ref={panelRef}>
@@ -149,17 +200,6 @@ export default function TopNav({ active, start }) {
             </div>
           )}
         </div>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          title="تسجيل الخروج"
-          className="inline-flex items-center justify-center gap-sm h-10 px-md sm:px-lg rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-        >
-          <LogOut className="w-4 h-4" aria-hidden="true" />
-          <span className="hidden sm:inline font-body text-body-md">تسجيل الخروج</span>
-          <span className="sr-only sm:hidden">تسجيل الخروج</span>
-        </button>
       </div>
     </header>
   )

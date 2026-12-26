@@ -10,7 +10,7 @@ import { getErrorMessage } from '../api/client'
 import { addDays, formatDateLong, formatTime, toDateStr, todayStr } from '../utils/format'
 
 const CARD = 'h-full bg-surface border border-border rounded-card p-xl flex flex-col justify-between gap-md'
-const WEEK_LETTERS = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'] 
+const WEEK_LETTERS = ['س', 'اح', 'اث', 'ث', 'ار', 'خ', 'ج'] 
 
 
 const currentWeek = () => {
