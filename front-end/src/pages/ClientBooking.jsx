@@ -8,7 +8,7 @@ import { businessNameOf } from '../utils/categories'
 
 const DAYS_AHEAD = 14 
 const STEP_NUM = 'w-6 h-6 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-numeric text-caption tabular-nums'
-const CARD = 'bg-surface border border-border rounded-card-lg p-xl flex flex-col gap-lg'
+const CARD = 'bg-surface border border-border rounded-card-lg p-lg sm:p-xl flex flex-col gap-lg min-w-0'
 
 export default function ClientBooking() {
   const { serviceId } = useParams()
@@ -96,7 +96,7 @@ export default function ClientBooking() {
 
   const header = (
     <header className="bg-surface border-b border-border sticky top-0 z-30">
-      <div className="mx-auto px-12 h-[60px] flex items-center justify-between">
+      <div className="mx-auto px-lg md:px-12 h-[60px] flex items-center justify-between">
         <Link to="/client" aria-label="العودة للرئيسية" className="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change">
           <ArrowRight className="w-5 h-5" />
           <span className="font-body text-body-md">رجوع</span>
@@ -122,19 +122,19 @@ export default function ClientBooking() {
 
   return (
     <div className="bg-background text-on-background font-body antialiased">
-      <div className="h-full flex flex-col pb-[96px]">
+      <div className="h-full flex flex-col pb-[160px] sm:pb-[96px]">
         {header}
 
-        <main className="w-full h-full mx-auto px-16 pt-xl flex flex-col gap-xl justify-center items-center">
+        <main className="w-full h-full mx-auto px-lg md:px-16 pt-xl flex flex-col gap-xl justify-center items-center">
           {bookError && (
-            <div role="alert" className="p-lg rounded-card bg-status-cancelled-bg border border-status-cancelled/20 flex items-start gap-md">
+            <div role="alert" className="w-full max-w-[768px] p-lg rounded-card bg-status-cancelled-bg border border-status-cancelled/20 flex items-start gap-md">
               <AlertCircle className="w-5 h-5 text-status-cancelled shrink-0 mt-xs" aria-hidden="true" />
               <span className="font-body text-body-md text-on-surface">{bookError}</span>
             </div>
           )}
 
           {booked ? (
-            <section className="bg-surface border border-border rounded-card-lg p-2xl text-center flex flex-col items-center justify-center gap-lg min-h-[486px] w-[436px]">
+            <section className="bg-surface border border-border rounded-card-lg p-xl sm:p-2xl text-center flex flex-col items-center justify-center gap-lg min-h-[486px] w-full max-w-[436px]">
               <div className="w-14 h-14 rounded-full bg-primary-soft flex items-center justify-center"><CheckCircle2 className="w-7 h-7 text-primary" aria-hidden="true" /></div>
               <div className="flex flex-col gap-xs">
                 <h2 className="font-title text-page-title text-on-surface">تم إرسال حجزك</h2>
@@ -148,18 +148,18 @@ export default function ClientBooking() {
               </Link>
             </section>
           ) : (
-            <div className="flex flex-col gap-xl">
+            <div className="w-full max-w-[768px] min-w-0 flex flex-col gap-xl">
               {/*  الخدمة */}
               <section className={`${CARD} gap-md`}>
                 <div className="flex items-center gap-sm"><span className={STEP_NUM}>1</span><h2 className="font-title text-section-title text-on-surface">الخدمة المختارة</h2></div>
-                <div className="flex items-center justify-between pt-sm border-t border-border">
-                  <div className="flex flex-col gap-xs">
+                <div className="flex items-center justify-between gap-md pt-sm border-t border-border">
+                  <div className="flex flex-col gap-xs min-w-0 break-words">
                     <span className="font-body text-body-lg text-on-surface">{service.name}</span>
                     <span className="font-caption text-caption text-on-surface-secondary tabular-nums">
                       {businessNameOf(service.provider)} • المدة: {service.durationMinutes} دقيقة
                     </span>
                   </div>
-                  <span className="font-numeric text-numeric-md text-primary tabular-nums">{formatPrice(service.price)}</span>
+                  <span className="font-numeric text-numeric-md text-primary tabular-nums shrink-0">{formatPrice(service.price)}</span>
                 </div>
               </section>
 
@@ -172,7 +172,7 @@ export default function ClientBooking() {
                 <>
                   {/*  التاريخ */}
                   <section className={CARD}>
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-sm">
                       <div className="flex items-center gap-sm"><span className={STEP_NUM}>2</span><h2 className="font-title text-section-title text-on-surface">اختر التاريخ</h2></div>
                       <span className="font-caption text-caption text-on-surface-secondary">{date && monthYear(new Date(`${date}T00:00:00`))}</span>
                     </div>
@@ -184,7 +184,7 @@ export default function ClientBooking() {
                           <button
                             key={d.date} type="button" disabled={disabled} aria-pressed={selected} onClick={() => pickDate(d.date)}
                             title={disabled ? 'يوم عطلة' : undefined}
-                            className={`flex flex-col items-center justify-center min-w-[72px] py-md px-sm rounded-control border shrink-0 transition-colors duration-state-change ${
+                            className={`flex flex-col items-center justify-center min-w-[64px] sm:min-w-[72px] py-md px-sm rounded-control border shrink-0 transition-colors duration-state-change ${
                               disabled ? 'border-border bg-surface-subtle text-on-surface-hint cursor-not-allowed'
                               : selected ? 'border-primary bg-primary-soft text-on-primary-soft'
                               : 'border-border bg-surface text-on-surface hover:border-primary'}`}
@@ -234,8 +234,8 @@ export default function ClientBooking() {
 
         {!booked && !noWorkDays && (
           <footer className="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border">
-            <div className=" mx-auto px-12 py-md flex items-center justify-between gap-md">
-              <div className="flex flex-col">
+            <div className=" mx-auto px-lg md:px-12 py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+              <div className="flex flex-col text-center sm:text-start">
                 <span className="font-body text-body-md text-on-surface tabular-nums">
                   {date && time ? `${formatDateLong(date)} • ${formatTime(time)}` : 'اختر التاريخ والوقت'}
                 </span>
@@ -243,7 +243,7 @@ export default function ClientBooking() {
               </div>
               <button
                 type="button" onClick={confirmBooking} disabled={!date || !time || submitting || date < todayStr()}
-                className="inline-flex items-center gap-sm min-h-12 px-xl py-md bg-primary text-on-primary rounded-control hover:bg-primary-hover transition-colors duration-state-change shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-sm min-h-12 px-xl py-md bg-primary text-on-primary rounded-control hover:bg-primary-hover transition-colors duration-state-change shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                 <span className="font-body text-body-md">{submitting ? 'جاري الحجز...' : 'تأكيد الحجز'}</span>

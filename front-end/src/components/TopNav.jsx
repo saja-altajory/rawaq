@@ -66,13 +66,13 @@ export default function TopNav({ active, start }) {
   const accountActive = active === 'account'
 
   return (
-    <header className="sticky top-0 z-30 h-16 shrink-0 bg-surface/95 backdrop-blur border-b border-border flex items-center justify-between gap-md px-14">
+    <header className="sticky top-0 z-30 h-16 shrink-0 bg-surface/95 backdrop-blur border-b border-border flex items-center justify-between gap-md px-lg md:px-14">
       <div className="flex items-center gap-sm min-w-0 ">{start}</div>
 
-      <div className="flex items-center gap-3">
-        <div className="px-lg py-md border-b border-border">
+      <div className="flex items-center gap-sm sm:gap-3 shrink-0">
+        <div className="hidden sm:block max-w-[220px] px-lg py-sm">
           <p className="font-body text-body-lg text-on-surface truncate">{user?.businessName || user?.fullName}</p>
-          <p className="font-caption text-caption text-on-surface-secondary">{isProvider ? 'مزوّد خدمة' : 'عميل'}</p>
+          <p className="font-caption text-caption text-on-surface-secondary truncate">{isProvider ? 'مزوّد خدمة' : 'عميل'}</p>
         </div>
         <div className="relative" ref={menuRef}>
           <button
@@ -96,7 +96,10 @@ export default function TopNav({ active, start }) {
               role="menu"
               className="absolute left-0 top-[calc(100%+8px)] w-[220px] bg-surface border border-border rounded-card shadow-xl overflow-hidden z-50"
             >
-
+              <div className="sm:hidden px-lg py-md border-b border-border">
+                <p className="font-body text-body-md text-on-surface truncate">{user?.businessName || user?.fullName}</p>
+                <p className="font-caption text-caption text-on-surface-secondary">{isProvider ? 'مزوّد خدمة' : 'عميل'}</p>
+              </div>
 
               <Link
                 to={accountHref}
